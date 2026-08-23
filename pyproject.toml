@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "momtext"
+version = "0.1.0"
+description = "Send scheduled WhatsApp messages to your mom"
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+whatsapp-web = ["playwright>=1.40"]
+twilio = ["twilio>=8.0"]
+schedule-preview = ["croniter>=2.0"]
+dev = ["pytest>=7.0", "croniter>=2.0"]
+
+[project.scripts]
+momtext = "momtext.cli:main"
+
+[tool.setuptools]
+packages = ["momtext", "momtext.senders"]

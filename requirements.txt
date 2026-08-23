@@ -1,0 +1,10 @@
+PyYAML>=6.0
+
+# Pick the one matching your sender.backend:
+#   backend: whatsapp_web
+playwright>=1.40        # then run: playwright install chromium
+#   backend: twilio
+# twilio>=8.0
+
+# Optional: shows "next run" times in `momtext list`
+croniter>=2.0

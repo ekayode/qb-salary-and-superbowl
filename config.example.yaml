@@ -1,0 +1,56 @@
+# Copy this to config.yaml and edit. config.yaml is gitignored so your mom's
+# number and your messages stay off GitHub.
+
+recipient:
+  name: Mom
+  # E.164 format: + country code, then the number. No spaces or dashes.
+  phone: "+15551234567"
+
+# Informational, and a reminder to yourself: cron fires on the machine's local
+# clock, so these times are whatever your laptop thinks local time is.
+timezone: America/New_York
+
+sender:
+  # whatsapp_web  free, drives a logged-in WhatsApp Web session (run: momtext login)
+  # twilio        official WhatsApp Business API, needs an account (see README)
+  # console       prints instead of sending
+  backend: whatsapp_web
+  headless: true
+
+  # For backend: twilio, uncomment and set your Twilio WhatsApp number.
+  # Credentials come from TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN env vars.
+  # from_: "+14155238886"
+
+schedules:
+  - id: weekday_morning
+    cron: "0 8 * * 1-5"          # 8:00am, Monday through Friday
+    pick: random_no_repeat       # random_no_repeat | random | sequential
+    messages:
+      - "Morning Mom! Hope today is a good one ❤️"
+      - "Good morning! Thinking of you. Have a great day."
+      - "Morning! Don't forget to take a break at some point today ☕"
+      - "Hi Mom — sending you a good morning from here 🌞"
+
+  - id: midweek_checkin
+    cron: "30 18 * * 3"          # 6:30pm on Wednesdays
+    pick: random_no_repeat
+    messages:
+      - "Hey Mom, how's your week going?"
+      - "Halfway through the week — how are you holding up?"
+      - "Hi Mom! Anything fun happening this week?"
+
+  - id: sunday_call_nudge
+    cron: "0 16 * * 0"           # 4:00pm on Sundays
+    pick: sequential
+    messages:
+      - "Free for a call this evening?"
+      - "Sunday call? Let me know what time works."
+      - "Hi Mom — want to catch up on the phone tonight?"
+
+  - id: friday_wrap
+    cron: "0 17 * * 5"           # 5:00pm on Fridays
+    enabled: true
+    pick: random
+    messages:
+      - "Made it to Friday! Have a good weekend, Mom 🎉"
+      - "Happy Friday! Any plans this weekend?"
