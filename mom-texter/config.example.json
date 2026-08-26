@@ -1,0 +1,35 @@
+{
+  "recipient": "+15551234567",
+  "service": "iMessage",
+  "state_dir": "~/.mom-texter",
+  "jitter_minutes": 0,
+
+  "schedules": [
+    {
+      "name": "weekday-morning",
+      "cron": "0 8 * * 1-5",
+      "jitter_minutes": 10,
+      "messages": [
+        "Morning Mom! Hope today treats you well ❤️",
+        "Good morning! Thinking of you. Have a great day.",
+        "Morning! Go easy on yourself today."
+      ]
+    },
+    {
+      "name": "midweek-checkin",
+      "cron": "30 18 * * 3",
+      "messages": [
+        "Hey Mom, how's your week going?",
+        "Checking in — anything fun happening this week?"
+      ]
+    },
+    {
+      "name": "sunday-call-nudge",
+      "cron": "0 16 * * 0",
+      "messages": [
+        "Free for a call later today?",
+        "Want to catch up on the phone this evening?"
+      ]
+    }
+  ]
+}
